@@ -1,5 +1,3 @@
-version: "3.9"
-
 services:
   angular:
     build: ./frontend
@@ -24,9 +22,8 @@ services:
       - symfony
 
   mysql:
-    image: mysql:latest
+    image: mysql:8.0
     restart: always
-    command: --default-authentication-plugin=mysql_native_password
     environment:
       - MYSQL_DATABASE=techbuy
       - MYSQL_ROOT_PASSWORD=techbuy
@@ -40,6 +37,19 @@ services:
       - symfony
     ports:
       - 3308:3306
+
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin:latest
+    restart: always
+    ports:
+      - 8082:80
+    environment:
+      PMA_HOST: mysql
+      PMA_PORT: 3306
+    depends_on:
+      - mysql
+    networks:
+      - symfony
 
       
 networks:
